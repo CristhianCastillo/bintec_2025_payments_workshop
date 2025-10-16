@@ -1,0 +1,328 @@
+{
+	"info": {
+		"_postman_id": "170f964d-41e3-4deb-98d2-2a167e0aa88f",
+		"name": "Bintec :: 2025",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5854488",
+		"_collection_link": "https://red-robot-8317.postman.co/workspace/My-Workspace~d670895d-c3f4-4288-8090-1c0e90e76386/collection/5854488-170f964d-41e3-4deb-98d2-2a167e0aa88f?action=share&source=collection_link&creator=5854488"
+	},
+	"item": [
+		{
+			"name": "InitTransaction Cloud",
+			"item": [
+				{
+					"name": "/actuator/health",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/actuator/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/api/v1/init-transaction",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "connectionId",
+								"value": "SomeConnection",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"action\": \"INITTRANSACTION\",\n    \"data\": \"{\\\"phoneNumberOrigin\\\":\\\"3193191948\\\",\\\"keyValueDestination\\\":\\\"@criscast\\\",\\\"value\\\":\\\"$50.000\\\",\\\"finalResultSpected\\\":\\\"OK\\\",\\\"initPaymentTime\\\":1000,\\\"debitPaymentTime\\\":500,\\\"creditPaymentTime\\\":500,\\\"paymentResultTime\\\":200}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/init-transaction",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"init-transaction"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Request_Response_MS",
+			"item": [
+				{
+					"name": "/actuator/health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/actuator/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/actuator",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/actuator",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"actuator"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/api/v1/init-payment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phoneNumberOrigin\": \"3193191948\",\n    \"keyValueDestination\": \"@angularApp\",\n    \"value\": \"30.000\",\n    \"finalResultSpected\": \"OK\",\n    \"initPaymentTime\": 400,\n    \"debitPaymentTime\": 5000,\n    \"creditPaymentTime\": 500,\n    \"paymentResultTime\": 300\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/v1/init-payment",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"init-payment"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "/api/v1/init-payment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"phoneNumberOrigin\": \"3193191948\",\n    \"keyValueDestination\": \"@angularApp\",\n    \"value\": \"30.000\",\n    \"finalResultSpected\": \"OK\",\n    \"initPaymentTime\": 400,\n    \"debitPaymentTime\": 5000,\n    \"creditPaymentTime\": 500,\n    \"paymentResultTime\": 300\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8082/api/v1/init-payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"init-payment"
+									]
+								}
+							},
+							"status": "Accepted",
+							"code": 202,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'; frame-ancestors 'self'; form-action 'self'"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000;"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-store"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "63"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"code\": 0,\n    \"description\": \"Success\",\n    \"result\": {\n        \"transactionId\": 1\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "/api/v1/payment-status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/v1/payment-status/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"v1",
+								"payment-status",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "/api/v1/payment-status",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8082/api/v1/payment-status/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8082",
+									"path": [
+										"api",
+										"v1",
+										"payment-status",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'; frame-ancestors 'self'; form-action 'self'"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000;"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-store"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "388"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"code\": 0,\n    \"description\": \"Success\",\n    \"result\": {\n        \"sessionId\": 1,\n        \"reportPercentage\": 100,\n        \"message\": \"Pago Exitoso!\",\n        \"paymentResult\": {\n            \"result\": \"OK\",\n            \"creditPaymentId\": \"3ba334a4-7497-458f-9330-0a5ce759b841\",\n            \"debitPaymentId\": \"1675bfb4-36f0-4508-bba9-c3b3e76ba7f4\",\n            \"value\": \"30.000\",\n            \"clientOrigin\": \"Some Client Origin\",\n            \"clientDestination\": \"Some Client Destination\",\n            \"keyValueDestination\": \"@angularApp\"\n        }\n    }\n}"
+						}
+					]
+				}
+			]
+		}
+	]
+}

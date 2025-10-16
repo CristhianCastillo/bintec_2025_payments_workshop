@@ -1,0 +1,37 @@
+server:
+  port: 8070
+  compression:
+    enabled: true
+    min-response-size: 1024
+spring:
+  application:
+    name: bank_reactive_ms
+  devtools:
+    add-properties: false
+  h2:
+    console:
+      enabled: true
+      path: /h2
+  profiles:
+    include:
+  main:
+    lazy-initialization: false
+
+infrastructure:
+  adapters:
+    websocketclient:
+      url: "ws://localhost:"
+      port: "8070"
+      payment-result-path: "/payment-result"
+
+entry-point:
+  websocketserver:
+    chat-path: "/chat"
+    payment-init-path: "/payment-init"
+    payment-result-path: "/payment-result"
+
+info:
+  app:
+    name: "Bank Reactive Server Microservice"
+    description: "Manage WSS Connections for Project"
+    version: "1.0.0"

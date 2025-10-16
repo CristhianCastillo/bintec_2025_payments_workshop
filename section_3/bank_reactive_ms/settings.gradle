@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        //mavenLocal()
+        //maven { url = '...' }
+        gradlePluginPortal()
+    }
+}
+
+buildCache {
+    local {
+        directory = new File(rootDir, 'build-cache')
+    }
+}
+
+rootProject.name = 'bank_reactive_ms'
+
+include ':app-service'
+include ':model'
+include ':usecase'
+project(':app-service').projectDir = file('./applications/app-service')
+project(':model').projectDir = file('./domain/model')
+project(':usecase').projectDir = file('./domain/usecase')
+include ':corebanking'
+project(':corebanking').projectDir = file('./infrastructure/driven-adapters/corebanking')
+include ':websocketclient'
+project(':websocketclient').projectDir = file('./infrastructure/driven-adapters/websocketclient')
+include ':websocketserver'
+project(':websocketserver').projectDir = file('./infrastructure/entry-points/websocketserver')

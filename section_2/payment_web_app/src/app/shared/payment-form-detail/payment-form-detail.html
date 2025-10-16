@@ -1,0 +1,114 @@
+<div class="container mt-4">
+  @if (paymentDetailForm) {
+  <form [formGroup]="paymentDetailForm" (ngSubmit)="executePayment()">
+    <!-- Payment Detail Section -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">Detalles del Pago</h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="phoneNumberOrigin" class="form-label">Numero (Cuenta) Origen</label>
+            <input type="text" class="form-control" id="phoneNumberOrigin" formControlName="phoneNumberOrigin" required
+              [class.is-invalid]="paymentDetailForm.controls['phoneNumberOrigin'].invalid && paymentDetailForm.controls['phoneNumberOrigin'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['phoneNumberOrigin'].invalid && paymentDetailForm.controls['phoneNumberOrigin'].touched">
+            <div id="phoneNumberOrigin" class="invalid-feedback">
+              Por favor ingrese un numero (cuenta) de origen valido.
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="keyValueDestination" class="form-label">Llave Destino</label>
+            <input type="text" class="form-control" id="keyValueDestination" formControlName="keyValueDestination"
+              required
+              [class.is-invalid]="paymentDetailForm.controls['keyValueDestination'].invalid && paymentDetailForm.controls['keyValueDestination'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['keyValueDestination'].invalid && paymentDetailForm.controls['keyValueDestination'].touched">
+            <div id="keyValueDestination" class="invalid-feedback">
+              Por favor ingrese una llave destino valida.
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="value" class="form-label">Valor TRX</label>
+            <input type="text" class="form-control" id="value" formControlName="value" required
+              [class.is-invalid]="paymentDetailForm.controls['value'].invalid && paymentDetailForm.controls['value'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['value'].invalid && paymentDetailForm.controls['value'].touched">
+            <div id="value" class="invalid-feedback">
+              Por favor ingrese un valor valido.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Config Section -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">Configuración de ejecucion del Pago</h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="finalResultSpected" class="form-label">Resultado Final Esperado</label>
+            <select class="form-select" id="finalResultSpected" formControlName="finalResultSpected" required
+              [class.is-invalid]="paymentDetailForm.controls['finalResultSpected'].invalid && paymentDetailForm.controls['finalResultSpected'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['finalResultSpected'].invalid && paymentDetailForm.controls['finalResultSpected'].touched">
+              <option selected value="">Seleccionar...</option>
+              <option value="OK">OK</option>
+              <option value="TECHNICAL_ERROR">TECHNICAL_ERROR</option>
+              <option value="BUSINESS_ERROR">BUSINESS_ERROR</option>
+            </select>
+            <div id="finalResultSpected" class="invalid-feedback">
+              Por favor seleccione un resultado final esperado valido.
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="initPaymentTime" class="form-label">Tiempo de Inicializacion del Pago (ms)</label>
+            <input type="number" class="form-control" id="initPaymentTime" formControlName="initPaymentTime" required
+              [class.is-invalid]="paymentDetailForm.controls['initPaymentTime'].invalid && paymentDetailForm.controls['initPaymentTime'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['initPaymentTime'].invalid && paymentDetailForm.controls['initPaymentTime'].touched">
+            <div id="initPaymentTime" class="invalid-feedback">
+              Por favor ingrese un tiempo de inicio de pago (esperado) valido. Entre 100 y 10000 ms.
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="debitPaymentTime" class="form-label">Tiempo del Debito (ms)</label>
+            <input type="number" class="form-control" id="debitPaymentTime" formControlName="debitPaymentTime" required
+              [class.is-invalid]="paymentDetailForm.controls['debitPaymentTime'].invalid && paymentDetailForm.controls['debitPaymentTime'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['debitPaymentTime'].invalid && paymentDetailForm.controls['debitPaymentTime'].touched">
+            <div id="debitPaymentTime" class="invalid-feedback">
+              Por favor ingrese un tiempo de debito (esperado) valido. Entre 100 y 10000 ms.
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="creditPaymentTime" class="form-label">Tiempo del Credito (ms)</label>
+            <input type="number" class="form-control" id="creditPaymentTime" formControlName="creditPaymentTime"
+              required
+              [class.is-invalid]="paymentDetailForm.controls['creditPaymentTime'].invalid && paymentDetailForm.controls['creditPaymentTime'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['creditPaymentTime'].invalid && paymentDetailForm.controls['creditPaymentTime'].touched">
+            <div id="creditPaymentTime" class="invalid-feedback">
+              Por favor ingrese un tiempo de credito (esperado) valido. Entre 100 y 10000 ms.
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="paymentResultTime" class="form-label">Tiempo para obtener el Resultado del Pago (ms)</label>
+            <input type="number" class="form-control" id="paymentResultTime" formControlName="paymentResultTime"
+              required
+              [class.is-invalid]="paymentDetailForm.controls['paymentResultTime'].invalid && paymentDetailForm.controls['paymentResultTime'].touched"
+              [class.is-valid]="!paymentDetailForm.controls['paymentResultTime'].invalid && paymentDetailForm.controls['paymentResultTime'].touched">
+            <div id="paymentResultTime" class="invalid-feedback">
+              Por favor ingrese un tiempo de resultado de pago (esperado) valido. Entre 100 y 10000 ms.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex gap-2 justify-content-end">
+      <button type="button" class="btn btn-primary" (click)="paymentDetailForm.reset()">Limpiar</button>
+      <button type="button" class="btn btn-danger" (click)="goToMenu()">Cancelar</button>
+      <button type="submit" class="btn btn-success">Confirmar Pago</button>
+    </div>
+  </form>
+  }
+</div>

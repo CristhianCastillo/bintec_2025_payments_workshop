@@ -1,0 +1,71 @@
+<div class="modal-header">
+  <h4 class="modal-title">Cargando Transacción</h4>
+</div>
+<div class="modal-body text-center">
+  @if (paymentResult && paymentResult.reportPercentage < 100) { <div class="spinner-border text-primary mb-3"
+    role="status">
+    <span class="visually-hidden">Cargando...</span>
+</div>
+}
+
+@if (paymentResult && paymentResult.reportPercentage === 100 && paymentResult.paymentResult &&
+paymentResult.paymentResult.result === 'OK') {
+<div class="mb-3">
+  <img src="../../../assets/images/complete-check.png" alt="Complete check Logo" class="img-fluid"
+    style="max-width: 100px;">
+  <span class="visually-hidden">Pago Completado!</span>
+</div>
+}
+
+@if (paymentResult && paymentResult.reportPercentage === 100 && paymentResult.message.includes('Error')) {
+<div class="mb-3">
+  <img src="../../../assets/images/error-check.png" alt="Complete check Logo" class="img-fluid"
+    style="max-width: 100px;">
+  <span class="visually-hidden">Pago con Error!</span>
+</div>
+}
+
+@if (paymentResult) {
+<p>{{ paymentResult.message }}</p>
+<ngb-progressbar class="mb-3" [type]="getTypeOfProgressBar(paymentResult)" [value]="paymentResult.reportPercentage"
+  [striped]="true"></ngb-progressbar>
+}
+
+@if (paymentResult && paymentResult.reportPercentage === 100 && paymentResult.paymentResult &&
+paymentResult.paymentResult.result === 'OK') {
+<div class="card mt-3">
+  <div class="card-header">
+    <h6 class="mb-0">Resumen de Transacción</h6>
+  </div>
+  <div class="card-body text-start">
+    <div class="row mb-2">
+      <div class="col-6"><strong>Estado:</strong></div>
+      <div class="col-6">{{ paymentResult.paymentResult.result }}</div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-6"><strong>Origen:</strong></div>
+      <div class="col-6">{{ paymentResult.paymentResult.clientOrigin }}</div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-6"><strong>Destino:</strong></div>
+      <div class="col-6">{{ paymentResult.paymentResult.clientDestination }}</div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-6"><strong>Valor:</strong></div>
+      <div class="col-6">${{ paymentResult.paymentResult.value }}</div>
+    </div>
+    <div class="row">
+      <div class="col-6"><strong>ID Transacción:</strong></div>
+      <div class="col-6">{{ paymentResult.paymentResult.debitPaymentId }} - {{
+        paymentResult.paymentResult.creditPaymentId }}</div>
+    </div>
+  </div>
+</div>
+}
+
+</div>
+@if (paymentResult && paymentResult.reportPercentage === 100) {
+<div class="modal-footer">
+  <button type="button" class="btn btn-primary" (click)="onCloseModal()">Cerrar</button>
+</div>
+}
